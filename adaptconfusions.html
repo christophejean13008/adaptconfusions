@@ -132,6 +132,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 @keyframes fly{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
 @media (max-width:800px){.four{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script>fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptconfusions.json").then(function(r){return r.json();}).then(function(n){return fetch("https://boussoleebep-stats-default-rtdb.europe-west1.firebasedatabase.app/counts/adaptconfusions.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify((n||0)+1)});}).catch(function(){});</script>
 </head>
 <body>
 
