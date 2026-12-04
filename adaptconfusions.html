@@ -12,13 +12,15 @@
   --font:"Andika","Arial","Helvetica",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);user-select:none;-webkit-user-select:none}
 button{font-family:inherit;cursor:pointer;border:none}
-.screen{display:none;min-height:100vh;flex-direction:column}
+.screen{display:none;height:100vh;height:100dvh;flex-direction:column;overflow:hidden}
+.fitbox{flex:1;min-height:0;position:relative;overflow:hidden}
+.fit{min-height:100%;width:100%;display:flex;flex-direction:column;transform-origin:50% 0}
 .screen.on{display:flex}
 
 /* ---------- Accueil ---------- */
-#home{padding:28px 4vw 40px;gap:22px}
+#homeIn{padding:2.5vh 4vw;gap:2.2vh;justify-content:center}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand h1{margin:0;font-size:clamp(28px,3.4vw,46px);letter-spacing:.5px}
 .brand h1 span{color:var(--a)} .brand h1 em{color:var(--b);font-style:normal}
@@ -27,12 +29,13 @@ button{font-family:inherit;cursor:pointer;border:none}
 .pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-size:18px;color:var(--ink)}
 .pill:hover{border-color:var(--accent)}
 .sec h2{margin:6px 0 12px;font-size:26px;display:flex;align-items:center;gap:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.act{background:var(--card);border-radius:22px;padding:20px;text-align:left;box-shadow:0 3px 0 var(--line);border:2px solid var(--line);transition:transform .15s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw}
+.sec.lettres .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.act{background:var(--card);border-radius:22px;padding:2vh 1.2vw;text-align:left;box-shadow:0 3px 0 var(--line);border:2px solid var(--line);transition:transform .15s}
 .act:active{transform:scale(.97)}
-.act .ic{font-size:46px;line-height:1}
-.act h3{margin:10px 0 4px;font-size:23px}
-.act p{margin:0;color:var(--muted);font-size:16px;line-height:1.35}
+.act .ic{font-size:clamp(30px,6vh,56px);line-height:1}
+.act h3{margin:1vh 0 .5vh;font-size:clamp(18px,3.2vh,28px)}
+.act p{margin:0;color:var(--muted);font-size:clamp(13px,2.2vh,19px);line-height:1.3}
 .sec.sons .act{border-top:8px solid var(--a)}
 .sec.lettres .act{border-top:8px solid var(--b)}
 
@@ -45,8 +48,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .tog input{width:24px;height:24px}
 .score{font-size:24px;background:#fff6d6;border-radius:14px;padding:8px 14px;min-width:80px;text-align:center}
 .icon{font-size:24px;background:var(--bg);border-radius:14px;width:54px;height:54px}
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2vh 3vw;gap:2.4vh;position:relative}
-.big-emo{font-size:min(30vh,30vw);line-height:1.05}
+.stage{align-items:center;justify-content:center;padding:1.5vh 3vw;gap:1.8vh}
+.big-emo{font-size:min(24vh,24vw);line-height:1.05}
 .word{font-size:clamp(42px,7vw,96px);font-weight:bold;letter-spacing:2px;min-height:1.2em}
 .word .ga{color:var(--a)} .word .gb{color:var(--b)}
 .word .gx{text-decoration:underline wavy var(--ko);text-decoration-thickness:4px}
@@ -64,8 +67,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .none{display:none!important}
 
 /* ---------- Tri ---------- */
-.tri{display:grid;grid-template-columns:1fr 1fr;gap:2vw;width:100%;flex:1}
-.col{border-radius:26px;border:4px dashed;padding:12px;display:flex;flex-direction:column;align-items:center;min-height:32vh}
+.tri{display:grid;grid-template-columns:1fr 1fr;gap:2vw;width:100%}
+.col{border-radius:26px;border:4px dashed;padding:12px;display:flex;flex-direction:column;align-items:center;min-height:34vh}
 .col.A{border-color:var(--a);background:var(--aSoft)} .col.B{border-color:var(--b);background:var(--bSoft)}
 .col.hot{filter:brightness(.93)}
 .col h3{margin:4px 0 10px;font-size:clamp(38px,5vw,64px)}
@@ -116,10 +119,11 @@ button{font-family:inherit;cursor:pointer;border:none}
 .target b{font-size:1.5em;color:var(--b)}
 
 /* ---------- Conseils ---------- */
-#tips{padding:20px 6vw 40px}
-#tips .box{background:#fff;border-radius:22px;padding:24px 30px;border:2px solid var(--line);max-width:1000px;margin:0 auto;font-size:19px;line-height:1.5}
-#tips h3{margin:18px 0 6px;font-size:22px}
-#tips li{margin:4px 0}
+#tipsIn{padding:2vh 6vw}
+#tipsIn .box{background:#fff;border-radius:22px;padding:2vh 2vw;border:2px solid var(--line);max-width:1500px;margin:0 auto;font-size:clamp(14px,2.4vh,20px);line-height:1.4;columns:2;column-gap:3vw}
+#tipsIn ul{margin:0;padding-left:1.2em}
+#tipsIn h3{margin:0 0 .6vh;font-size:clamp(17px,3vh,24px);break-after:avoid}
+#tipsIn li{margin:4px 0}
 
 .confetti{position:fixed;font-size:42px;pointer-events:none;z-index:60;animation:fly 1.1s ease-out forwards}
 @keyframes fly{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
@@ -129,7 +133,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <body>
 
 <!-- ================= ACCUEIL ================= -->
-<section id="home" class="screen on">
+<section id="home" class="screen on"><div class="fitbox"><div class="fit" id="homeIn">
   <div class="brand">
     <div>
       <h1>Adapt<span>con</span><em>fusion</em></h1>
@@ -161,7 +165,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       <button class="act" onclick="start('lit')"><div class="ic">🛏️</div><h3>Le lit b – d</h3><p>Le repère avec les poings pour ne plus confondre.</p></button>
     </div>
   </div>
-</section>
+</div></div></section>
 
 <!-- ================= ACTIVITÉ ================= -->
 <section id="play" class="screen">
@@ -175,13 +179,13 @@ button{font-family:inherit;cursor:pointer;border:none}
     <div class="score" id="score">⭐ 0</div>
     <button class="icon" onclick="fs()" title="Plein écran">⛶</button>
   </div>
-  <div class="stage" id="stage"></div>
+  <div class="fitbox"><div class="fit stage" id="stage"></div></div>
 </section>
 
 <!-- ================= CONSEILS ================= -->
 <section id="tips" class="screen">
-  <div class="bar" style="margin:-20px -6vw 20px"><button class="back" onclick="go('home')">⬅</button><h2>Repères pour l'enseignant</h2></div>
-  <div class="box">
+  <div class="bar"><button class="back" onclick="go('home')">⬅</button><h2>Repères pour l'enseignant</h2></div>
+  <div class="fitbox"><div class="fit" id="tipsIn"><div class="box">
     <h3>👂 Confusions de sons</h3>
     <ul>
       <li><b>Sourdes / sonores</b> : p/b, t/d, k/g, f/v, s/z, ch/j. Même bouche, seule la vibration des cordes vocales change.</li>
@@ -191,7 +195,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       <li>Se demander : confusion seulement à l'écoute ou aussi à l'oral ? une seule paire ou beaucoup ? Si confusions nombreuses et persistantes à l'écoute : faire vérifier l'audition.</li>
       <li>Élèves allophones : certains sons peuvent ne pas exister dans leur langue.</li>
     </ul>
-    <h3>👀 Confusions de lettres</h3>
+    <h3 style="break-before:column">👀 Confusions de lettres</h3>
     <ul>
       <li><b>b d p q</b> sont des lettres « miroir » : notre cerveau voit naturellement un objet et son reflet comme la même chose. Lire oblige à désapprendre ce réflexe.</li>
       <li><b>Séparer, puis confronter</b> : travailler b seul, puis d seul, avant de les mettre ensemble (choisir « b seul » ou « d seul » dans la chasse).</li>
@@ -199,7 +203,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       <li><b>Un repère stable</b> : le lit (b au début, d à la fin), le sens du tracé (b : on trace d'abord le grand trait ; d : d'abord le rond, comme le a).</li>
       <li>Séances courtes et régulières (quelques minutes par jour) plutôt qu'une longue séance.</li>
     </ul>
-  </div>
+  </div></div></div>
 </section>
 
 <script>
@@ -295,7 +299,7 @@ function win(){ score++; $('score').textContent='⭐ '+score; beep(true); confet
 function lose(){ beep(false); }
 
 /* ---------- navigation ---------- */
-function go(id){ clearT(); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); }
+function go(id){ clearT(); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); fitAll(); }
 function fs(){ const d=document.documentElement; try{ if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen).call(d);}else{document.exitFullscreen();} }catch(e){} }
 
 const TITLES={quel:'🤚 Quel son ?',tri:'🗂️ Le tri',tordu:'🌀 Le mot tordu',intrus:"🕵️ L'intrus",ombre:"🔦 Le jeu d'ombres",tourne:'🔄 La lettre qui tourne',chasse:'🔍 La chasse',flash:'⚡ Syllabes flash',lit:'🛏️ Le lit b – d'};
@@ -366,8 +370,7 @@ function quelStep(st){
 function tri(st){
   const p=pair();
   const items=shuffle([...shuffle(SOUNDS[p.A].items).slice(0,4), ...shuffle(SOUNDS[p.B].items).slice(0,4)]);
-  st.style.justifyContent='flex-start';
-  st.innerHTML=`
+    st.innerHTML=`
     <div class="tri">
       <div class="col A" data-s="A"><h3>${SOUNDS[p.A].lab}</h3><div class="hint">${cue('A')}</div><div class="drop"></div></div>
       <div class="col B" data-s="B"><h3>${SOUNDS[p.B].lab}</h3><div class="hint">${cue('B')}</div><div class="drop"></div></div>
@@ -617,6 +620,20 @@ function lit(st){
       <p style="color:var(--muted);font-size:20px">Autre repère : le <b>d</b> commence par un rond, comme le <b>a</b> (a → d). Le <b>b</b> commence par le grand trait.</p>
     </div>`;
 }
+
+/* ---------- ajustement à l'écran (pas d'ascenseur) ---------- */
+function fitOne(inner){
+  const box=inner.parentElement; if(!box||!box.offsetParent) return;
+  inner.style.transform='none';
+  const s=Math.min(1, box.clientHeight/inner.scrollHeight, box.clientWidth/inner.scrollWidth);
+  inner.style.transform = s<0.999 ? `scale(${s})` : 'none';
+}
+let fitReq=0;
+function fitAll(){ cancelAnimationFrame(fitReq); fitReq=requestAnimationFrame(()=>document.querySelectorAll('.screen.on .fit').forEach(fitOne)); }
+const fitRO=new ResizeObserver(fitAll);
+document.querySelectorAll('.fit').forEach(el=>{ fitRO.observe(el); fitRO.observe(el.parentElement); });
+new MutationObserver(fitAll).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',fitAll);
 
 /* ---------- init ---------- */
 $('pairSel').innerHTML = `<optgroup label="Sourdes / sonores">${PAIRS.filter(p=>p.v).map(p=>`<option value="${p.id}">${pairLabel(p)}</option>`).join('')}</optgroup>
